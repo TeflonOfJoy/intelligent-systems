@@ -1,0 +1,14 @@
+russell2020artificial:
+    type: Book
+    author: ["Russell, Stuart J.", "Norvig, Peter"]
+    title: "Artificial Intelligence: A Modern Approach"
+    edition: 4
+    date: 2020
+    publisher: Pearson
+pearl1984heuristics:
+    type: Book
+    author: ["Pearl, Judea"]
+    title: "Heuristics: intelligent search strategies for computer problem solving"
+    date: 1984
+    publisher: Addison-Wesley
+    location: Reading, MA

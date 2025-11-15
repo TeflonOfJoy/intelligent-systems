@@ -1,0 +1,70 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background and title -->
+  <rect x="0" y="0" width="800" height="600" fill="#f8f9fa" rx="10" ry="10"/>
+  <text x="400" y="40" font-family="Arial" font-size="24" text-anchor="middle" font-weight="bold">Why k-consistency doesn't imply (k-1)-consistency</text>
+  
+  <!-- Example CSP with 3 variables -->
+  <g transform="translate(0, -20)">
+    <!-- Variable nodes -->
+    <circle cx="200" cy="200" r="50" fill="#a8dadc" stroke="#457b9d" stroke-width="3"/>
+    <text x="200" y="200" font-family="Arial" font-size="22" text-anchor="middle" font-weight="bold">X</text>
+    <text x="200" y="225" font-family="Arial" font-size="18" text-anchor="middle">{1,2,3}</text>
+    
+    <circle cx="600" cy="200" r="50" fill="#a8dadc" stroke="#457b9d" stroke-width="3"/>
+    <text x="600" y="200" font-family="Arial" font-size="22" text-anchor="middle" font-weight="bold">Z</text>
+    <text x="600" y="225" font-family="Arial" font-size="18" text-anchor="middle">{1,2,3}</text>
+    
+    <circle cx="400" cy="400" r="50" fill="#a8dadc" stroke="#457b9d" stroke-width="3"/>
+    <text x="400" y="400" font-family="Arial" font-size="22" text-anchor="middle" font-weight="bold">Y</text>
+    <text x="400" y="425" font-family="Arial" font-size="18" text-anchor="middle">{1,2,3}</text>
+    
+    <!-- Constraints -->
+    <line x1="232" y1="232" x2="368" y2="368" stroke="#e63946" stroke-width="5"/>
+    <text x="300" y="320" font-family="Arial" font-size="20" text-anchor="middle" fill="#e63946">X ≠ Y</text>
+    
+    <line x1="432" y1="368" x2="568" y2="232" stroke="#e63946" stroke-width="5"/>
+    <text x="500" y="320" font-family="Arial" font-size="20" text-anchor="middle" fill="#e63946">Y ≠ Z</text>
+    
+    <path d="M 200,150 Q 400,50 600,150" stroke="#999" stroke-width="2" stroke-dasharray="10,5" fill="none"/>
+    <text x="400" y="110" font-family="Arial" font-size="18" text-anchor="middle" fill="#999">No constraint!</text>
+  </g>
+  
+  <!-- K-consistency explanations -->
+  <g transform="translate(0, 80)">
+    <!-- 3-consistency -->
+    <rect x="50" y="430" width="300" height="80" fill="#e9f5db" stroke="#588157" stroke-width="2" rx="10" ry="10"/>
+    <text x="200" y="450" font-family="Arial" font-size="18" text-anchor="middle" font-weight="bold">3-consistent: ✓</text>
+    <text x="200" y="480" font-family="Arial" font-size="14" text-anchor="middle">Any assignment to 2 variables can</text>
+    <text x="200" y="500" font-family="Arial" font-size="14" text-anchor="middle">be extended to the 3rd variable</text>
+    
+    <!-- 2-consistency -->
+    <rect x="450" y="430" width="300" height="80" fill="#f8edeb" stroke="#e63946" stroke-width="2" rx="10" ry="10"/>
+    <text x="600" y="450" font-family="Arial" font-size="18" text-anchor="middle" font-weight="bold">2-consistent: ✗</text>
+    <text x="600" y="480" font-family="Arial" font-size="14" text-anchor="middle">Assignment X=1, Z=1 can't be</text>
+    <text x="600" y="500" font-family="Arial" font-size="14" text-anchor="middle">extended to Y (needs Y≠X and Y≠Z)</text>
+  </g>
+  
+  <!-- Counterexample illustration -->
+  <g transform="translate(0, -30)">
+    <!-- Counterexample box -->
+    <rect x="120" y="280" width="560" height="120" fill="#fff3b0" stroke="#e09f3e" stroke-width="2" rx="5" ry="5"/>
+    <text x="400" y="305" font-family="Arial" font-size="18" text-anchor="middle" font-weight="bold">Counterexample: X=1, Z=1</text>
+    
+    <!-- X=1 -->
+    <circle cx="220" cy="350" r="30" fill="#ffb4a2" stroke="#e63946" stroke-width="2"/>
+    <text x="220" y="355" font-family="Arial" font-size="18" text-anchor="middle">X=1</text>
+    
+    <!-- Z=1 -->
+    <circle cx="580" cy="350" r="30" fill="#ffb4a2" stroke="#e63946" stroke-width="2"/>
+    <text x="580" y="355" font-family="Arial" font-size="18" text-anchor="middle">Z=1</text>
+    
+    <!-- Y with conflict -->
+    <circle cx="400" cy="350" r="30" fill="#a8dadc" stroke="#457b9d" stroke-width="2" opacity="0.7"/>
+    <text x="400" y="355" font-family="Arial" font-size="18" text-anchor="middle">Y=?</text>
+    <line x1="235" y1="335" x2="385" y2="335" stroke="#e63946" stroke-width="2"/>
+    <text x="310" y="330" font-family="Arial" font-size="16" text-anchor="middle" fill="#e63946">Y≠1</text>
+    <line x1="415" y1="335" x2="565" y2="335" stroke="#e63946" stroke-width="2"/>
+    <text x="490" y="330" font-family="Arial" font-size="16" text-anchor="middle" fill="#e63946">Y≠1</text>
+    <text x="400" y="380" font-family="Arial" font-size="16" text-anchor="middle" fill="#e63946">Impossible to satisfy both constraints!</text>
+  </g>
+</svg>
